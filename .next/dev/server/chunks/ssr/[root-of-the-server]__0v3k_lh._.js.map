@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 10, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/aedan/Desktop/projects/todo/src/app/page.tsx"],"sourcesContent":["import Todo from \"./ui/screens/todo\";\n\nexport default function Home() {\n\n  return <Todo />;\n}\n"],"names":["Home","Todo"],"mappings":";;;;;;;;;;;;AAEe,SAASA;IAEtB,qBAAO,6WAACC;;;;;AACV"}}]
-}

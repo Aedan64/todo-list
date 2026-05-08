@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 10, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/aedan/Desktop/projects/todo/src/app/ui/screens/loading.tsx"],"sourcesContent":["export default function Loading() {\r\n    return <div><h1>Loading...</h1></div>;\r\n}"],"names":["Loading"],"mappings":";;;;;;AAAe,SAASA;IACpB,qBAAO,6WAAC;kBAAI,cAAA,6WAAC;sBAAG;;;;;;;;;;;AACpB"}},
-    {"offset": {"line": 35, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/aedan/Desktop/projects/todo/src/app/page.tsx"],"sourcesContent":["import Loading from \"./ui/screens/loading\"\n\n\n\nexport default function Home() {\n   return <Loading />;\n}\n"],"names":["Home"],"mappings":";;;;;AAAA;;;AAIe,SAASA;IACrB,qBAAO,6WAAC,kJAAO;;;;;AAClB"}}]
-}
