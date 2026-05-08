@@ -36,6 +36,15 @@ textarea {
   font: inherit;
 }
 
+button,
+input {
+  transition:
+    transform 140ms ease,
+    opacity 140ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
 .todo-shell {
   min-height: 100vh;
   padding: 32px;
@@ -109,7 +118,8 @@ textarea {
 .task-copy p,
 .notes-panel li,
 .panel-heading span,
-.composer-input {
+.composer-input,
+.empty-state {
   color: var(--muted);
 }
 
@@ -144,6 +154,7 @@ textarea {
 .composer-input {
   flex: 1;
   padding: 14px 18px;
+  border: 0;
   background: rgba(255, 250, 242, 0.85);
 }
 
@@ -152,7 +163,34 @@ textarea {
   padding: 14px 22px;
   background: var(--accent);
   color: #fff7f2;
-  cursor: default;
+  cursor: pointer;
+}
+
+.composer-button:disabled,
+.task-check:disabled,
+.task-delete:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.composer-button:not(:disabled):hover,
+.task-check:not(:disabled):hover,
+.task-delete:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.status-banner,
+.empty-state {
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.48);
+}
+
+.status-banner.is-error {
+  border-color: rgba(154, 79, 36, 0.2);
+  background: rgba(201, 111, 59, 0.08);
 }
 
 .content-grid {
@@ -206,9 +244,11 @@ textarea {
   border: 1.5px solid rgba(154, 79, 36, 0.5);
   display: grid;
   place-items: center;
+  background: transparent;
   color: var(--accent-deep);
   font-size: 0.55rem;
   flex: 0 0 auto;
+  cursor: pointer;
 }
 
 .task-copy {
@@ -229,6 +269,13 @@ textarea {
   font-family: "Trebuchet MS", sans-serif;
   font-size: 0.85rem;
   color: var(--accent-deep);
+}
+
+.task-delete {
+  border: 0;
+  background: transparent;
+  color: var(--accent-deep);
+  cursor: pointer;
 }
 
 .task-item.is-done {
@@ -252,7 +299,7 @@ textarea {
   place-items: center;
   background:
     radial-gradient(circle, rgba(255, 250, 242, 1) 56%, transparent 57%),
-    conic-gradient(var(--accent) 0 72%, rgba(201, 111, 59, 0.15) 72% 100%);
+    conic-gradient(var(--accent) 0 var(--progress, 72%), rgba(201, 111, 59, 0.15) var(--progress, 72%) 100%);
   font-size: 2rem;
 }
 
