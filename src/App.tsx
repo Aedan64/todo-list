@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState, type CSSProperties } from "react";
 import { quickNotes, type TaskItem } from "./data";
-import { supabase } from "./supabase-client";
+import { getSupabaseClient } from "./supabase-client";
 
 function createTask(title: string): TaskItem {
   return {
@@ -12,12 +12,9 @@ function createTask(title: string): TaskItem {
   };
 }
 
-function parseDate(timeLabel:string) {
-
-  const date_time = new Date(timeLabel);
-
-  console.log(date_time);
-  return date_time
+function parseDate(timeLabel: string) {
+  const parsed = new Date(timeLabel);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
 }
 
 
@@ -44,19 +41,24 @@ function mapTodoRow(row: TodoRow): TaskItem {
   };
 }
 
-
-
-
-
+function getTaskTimeText(timeLabel: string) {
+  const parsed = parseDate(timeLabel);
+  return parsed ? parsed.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : timeLabel;
+}
 
 export default function App() {
+  const { client: supabase, error: supabaseConfigError } = getSupabaseClient();
   // Task data lives in Supabase, while the form state stays local in React.
   const [draftTask, setDraftTask] = useState<DraftTask>({ title: "", detail: "" });
   const [tasks, setTasks] = useState<TaskItem[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(!supabaseConfigError);
+  const [errorMessage, setErrorMessage] = useState<string | null>(supabaseConfigError);
 
   async function fetchTasks() {
+    if (!supabase) {
+      return;
+    }
+
     setErrorMessage(null);
 
     const { error, data } = await supabase.from("todo").select("*").order("id", { ascending: true });
@@ -70,6 +72,10 @@ export default function App() {
   }
 
   useEffect(() => {
+    if (!supabase) {
+      return;
+    }
+
     async function loadTasks() {
       try {
         await fetchTasks();
@@ -83,6 +89,10 @@ export default function App() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (!supabase) {
+      return;
+    }
 
     const title = draftTask.title.trim();
     const detail = draftTask.detail.trim();
@@ -125,6 +135,10 @@ export default function App() {
 
 
   async function handleToggleTask(taskId: string) {
+    if (!supabase) {
+      return;
+    }
+
     const currentTask = tasks.find((task) => task.id === taskId);
 
     if (!currentTask) {
@@ -147,6 +161,10 @@ export default function App() {
   }
 
   async function handleDeleteTask(taskId: string) {
+    if (!supabase) {
+      return;
+    }
+
     const previousTasks = tasks;
     setTasks((currentTasks) => currentTasks.filter((task) => task.id !== taskId));
 
@@ -229,8 +247,8 @@ export default function App() {
                       <h3>{task.title}</h3>
                       <p>{task.detail}</p>
                     </div>
-                    <time dateTime={new Date(task.timeLabel).toISOString()}>
-                      {new Date(task.timeLabel).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                    <time dateTime={parseDate(task.timeLabel)?.toISOString()}>
+                      {getTaskTimeText(task.timeLabel)}
                     </time>
                     <button
                       type="button"
